@@ -12,5 +12,4 @@ export const analyzeOutputSchema = z.object({
   risks: z.array(z.string()),
 });
 
-export type AnalyzeInput = z.infer<typeof analyzeInputSchema>;
 export type AnalyzeOutput = z.infer<typeof analyzeOutputSchema>;
