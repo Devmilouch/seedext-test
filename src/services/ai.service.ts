@@ -3,7 +3,7 @@ import { env } from "../config/env.js";
 import { analyzeOutputSchema, type AnalyzeOutput } from "../schemas/analyze.schema.js";
 
 const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
 
 const PROMPT = `You are a meeting transcript analyzer.
 
