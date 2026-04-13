@@ -5,11 +5,15 @@ import { analyzeOutputSchema, type AnalyzeOutput } from "../schemas/analyze.sche
 const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-const PROMPT = `You are a meeting transcript analyzer. Given a transcript, return a JSON object with exactly these fields:
-- "summary": a concise summary of the meeting (string)
-- "actions": a list of action items identified (array of strings)
-- "risks": a list of risks or concerns raised (array of strings)
+const PROMPT = `You are a meeting transcript analyzer.
 
+Analyze the following meeting transcript and return a JSON object with exactly these fields:
+
+- "summary": A concise paragraph summarizing the key topics discussed and decisions made. Focus on outcomes, not on who said what.
+- "actions": An array of specific, actionable items identified during the meeting. Each item should start with a verb and include the responsible person and deadline if mentioned (e.g. "John to finalize the API docs by Friday").
+- "risks": An array of concerns, blockers, or uncertainties raised during the meeting that could impact progress. Include implicit risks if the context suggests them.
+
+Respond in the same language as the transcript.
 Respond ONLY with valid JSON. No markdown, no explanation, no wrapping.`;
 
 export async function analyzeTranscript(text: string): Promise<AnalyzeOutput> {
